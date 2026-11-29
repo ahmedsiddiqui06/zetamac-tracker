@@ -4,6 +4,7 @@
   "version": "0.2.0",
   "description": "Tracks Zetamac high scores, attempts, per-question time, and your weakest arithmetic skills.",
   "permissions": ["storage"],
+  "host_permissions": ["https://lycjzqqhgwqkdthxpsrq.supabase.co/*"],
   "background": { "service_worker": "background.js" },
   "content_scripts": [
     {
