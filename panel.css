@@ -2,8 +2,8 @@
 * { box-sizing: border-box; }
 
 .panel {
-  position: fixed; top: 16px; right: 16px; z-index: 2147483647;
-  width: 360px; max-height: calc(100vh - 32px); overflow-y: auto; overscroll-behavior: contain;
+  position: fixed; top: 46px; right: 8px; z-index: 2147483647;
+  width: 360px; max-height: calc(100vh - 54px); overflow-y: auto; overscroll-behavior: contain;
   padding: 16px; border-radius: 28px; scrollbar-width: none;
   color: #1d1d1f; font: 13px/1.4 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
   -webkit-font-smoothing: antialiased;

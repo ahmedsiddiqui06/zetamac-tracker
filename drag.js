@@ -1,5 +1,4 @@
 (() => {
-  const KEY = 'zt-panel-pos';
   const M = 8; // min gap from window edges
   const getPanel = () => document.getElementById('zt-host')?.shadowRoot?.querySelector('.panel');
 
@@ -12,21 +11,24 @@
     panel.style.right = 'auto';
   }
 
-  // restore last position when the panel is first created
+  // every time the panel opens, snap it back to its home spot (set in panel.css)
+  let watched = null;
   new MutationObserver(() => {
     const panel = getPanel();
-    if (!panel || panel.dataset.ztPlaced) return;
-    panel.dataset.ztPlaced = '1';
-    let saved = null;
-    try { saved = JSON.parse(localStorage.getItem(KEY)); } catch {}
-    if (saved) place(panel, saved.x, saved.y);
+    if (!panel || watched === panel) return;
+    watched = panel;
+    let wasOpen = false;
+    new MutationObserver(() => {
+      const isOpen = panel.classList.contains('open');
+      if (isOpen && !wasOpen) panel.style.left = panel.style.top = panel.style.right = '';
+      wasOpen = isOpen;
+    }).observe(panel, { attributes: true, attributeFilter: ['class'] });
   }).observe(document.documentElement, { childList: true });
 
   let drag = null;
   document.addEventListener('pointerdown', (e) => {
     const path = e.composedPath();
-    const inPanel = path.some((n) => n.id === 'zt-host');
-    if (!inPanel) return;
+    if (!path.some((n) => n.id === 'zt-host')) return;
     const onHeader = path.some((n) => n.tagName === 'HEADER');
     const onPadding = path[0]?.classList?.contains('panel');   // the grab bar area
     const onControl = path.some((n) => n.tagName === 'SELECT' || n.tagName === 'BUTTON');
@@ -46,8 +48,6 @@
 
   const end = () => {
     if (!drag) return;
-    const r = drag.panel.getBoundingClientRect();
-    try { localStorage.setItem(KEY, JSON.stringify({ x: r.left, y: r.top })); } catch {}
     drag.panel.classList.remove('dragging');
     drag = null;
   };
