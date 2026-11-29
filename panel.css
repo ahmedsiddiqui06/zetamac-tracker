@@ -98,3 +98,24 @@ header select, header button { cursor: pointer; }
   inset 0 0 0 .5px rgba(255,255,255,.9), inset 0 1.5px 0 #fff, inset 0 0 20px rgba(255,255,255,.5),
   0 0 0 .5px rgba(0,0,0,.08), 0 32px 80px rgba(0,0,0,.24), 0 6px 16px rgba(0,0,0,.10); }
 .panel.dragging, .panel.dragging header { cursor: grabbing; }
+
+/* leaderboard */
+button.trophy { width: 28px; height: 28px; padding: 0; display: grid; place-items: center; color: #6e6e73; }
+button.trophy.active { color: #1d1d1f; background: #fff; }
+.board { display: none; }
+.panel.show-board .board { display: block; }
+.panel.show-board > div:not(.board), .panel.show-board > button.reset { display: none; }
+
+.lb-rank { display: flex; align-items: baseline; gap: 8px; }
+.lb-rank b { font-size: 30px; font-weight: 700; letter-spacing: -.02em; }
+.lb-rank span { color: #6e6e73; }
+
+.lb-row { display: flex; align-items: center; gap: 10px; padding: 7px 8px; border-radius: 12px; }
+.lb-row.me { background: rgba(0,0,0,.05); font-weight: 600; }
+.lb-pos { width: 24px; height: 24px; flex: none; border-radius: 50%; display: grid; place-items: center;
+          font-size: 11px; font-weight: 650; color: #6e6e73; background: rgba(0,0,0,.05); }
+.lb-pos.p1 { background: linear-gradient(180deg,#ffe58a,#f5c542); color: #6b4e00; }
+.lb-pos.p2 { background: linear-gradient(180deg,#f1f2f4,#c9ccd2); color: #44474d; }
+.lb-pos.p3 { background: linear-gradient(180deg,#f3c9a0,#d9925a); color: #5a3210; }
+.lb-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lb-score { font-variant-numeric: tabular-nums; font-weight: 650; }

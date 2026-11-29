@@ -9,7 +9,7 @@
   "content_scripts": [
     {
       "matches": ["https://arithmetic.zetamac.com/*"],
-      "js": ["panel.js", "drag.js", "content.js"],
+      "js": ["panel.js", "drag.js", "board.js", "content.js"],
       "run_at": "document_idle"
     }
   ],

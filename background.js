@@ -152,3 +152,15 @@ chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
   );
   return true;   // keep the message channel open for the async response
 });
+
+// ---------- leaderboard view: top 10 + my rank ----------
+async function getBoard(mode) {
+  const s = await getSession();
+  const p = await ensureProfile();
+  const [top, mine] = await Promise.all([
+    api('/rest/v1/rpc/get_leaderboard', { method: 'POST', token: s.access_token, body: { mode, lim: 10 } }),
+    api('/rest/v1/rpc/get_my_rank', { method: 'POST', token: s.access_token, body: { mode } }),
+  ]);
+  return { top, me: p.username, mine: mine[0] || null };
+}
+handlers['zt-board'] = (m) => getBoard(m.mode);

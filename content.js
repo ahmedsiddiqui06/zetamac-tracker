@@ -77,7 +77,7 @@
     };
     chrome.storage.local.get({ games: [] }, ({ games }) => {
       games.push(game);
-      chrome.storage.local.set({ games }, () => { console.log(TAG, "saved game", game); globalThis.ZTPanel?.open(); });
+      chrome.storage.local.set({ games }, () => { console.log(TAG, "saved game", game); globalThis.ZTPanel?.open(); chrome.runtime.sendMessage({ type: "zt-submit", game }, (r) => console.log(TAG, "leaderboard submit", r)); });
     });
   }
 
