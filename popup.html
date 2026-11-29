@@ -5,76 +5,83 @@
 <title>Zetamac Tracker</title>
 <style>
   :root {
-    --text:#1d1d1f; --muted:#6e6e73; --bad:#ff3b30;
-    --glass:rgba(255,255,255,.55); --glass-strong:rgba(255,255,255,.72);
-    --edge:rgba(255,255,255,.85); --hairline:rgba(0,0,0,.06);
-    --shadow:0 8px 24px rgba(0,0,0,.06), 0 1px 2px rgba(0,0,0,.04);
-    --highlight:inset 0 1px 0 rgba(255,255,255,.95), inset 0 -1px 0 rgba(0,0,0,.03);
+    --text:#1d1d1f; --muted:#3a3a3c; --bad:#d70015;
+    --tint:rgba(255,255,255,.20);
+    --tint-hover:rgba(255,255,255,.34);
+    --lg:url(#lg) blur(1.2px) saturate(170%) brightness(1.08);
+    --rim:
+      inset 0 0 0 1px rgba(255,255,255,.55),
+      inset 1.5px 1.5px 0 -.5px rgba(255,255,255,.95),
+      inset -1px -1px 0 -.5px rgba(255,255,255,.55),
+      inset 0 0 16px rgba(255,255,255,.45);
+    --drop:0 12px 28px rgba(20,22,30,.18), 0 2px 6px rgba(20,22,30,.10);
   }
   * { box-sizing:border-box; }
-  body {
-    margin:0; width:360px; padding:16px; color:var(--text); position:relative; overflow-x:hidden;
-    font:13px/1.4 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
-    background:linear-gradient(160deg,#f7f7f9 0%,#ececf0 55%,#e2e3e8 100%);
-    -webkit-font-smoothing:antialiased;
-  }
-  /* soft blobs behind the glass so the blur has something to refract */
-  body::before, body::after { content:""; position:fixed; z-index:-1; border-radius:50%; filter:blur(40px); }
-  body::before { width:260px; height:260px; top:-80px; right:-90px; background:radial-gradient(circle,#ffffff 0%,rgba(255,255,255,0) 70%); }
-  body::after  { width:300px; height:300px; bottom:-120px; left:-110px; background:radial-gradient(circle,rgba(170,178,195,.55) 0%,rgba(170,178,195,0) 70%); }
+  #fx { position:absolute; width:0; height:0; }
 
-  .glass {
-    background:var(--glass);
-    -webkit-backdrop-filter:blur(22px) saturate(180%); backdrop-filter:blur(22px) saturate(180%);
-    border:1px solid var(--edge); box-shadow:var(--shadow), var(--highlight);
+  body {
+    margin:0; width:360px; padding:16px; color:var(--text);
+    font:13px/1.4 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+    -webkit-font-smoothing:antialiased; text-shadow:0 1px 0 rgba(255,255,255,.5);
+    /* busy monochrome backdrop: this is what the glass refracts */
+    background:
+      repeating-linear-gradient(115deg, rgba(255,255,255,0) 0 26px, rgba(255,255,255,.38) 26px 34px, rgba(255,255,255,0) 34px 60px),
+      radial-gradient(circle at 12% 18%, #ffffff 0 14%, transparent 36%),
+      radial-gradient(circle at 88% 26%, #8e9097 0 9%, transparent 34%),
+      radial-gradient(circle at 26% 62%, #5e6068 0 7%, transparent 30%),
+      radial-gradient(circle at 78% 72%, #a7a9b0 0 10%, transparent 38%),
+      radial-gradient(circle at 40% 96%, #ffffff 0 12%, transparent 40%),
+      linear-gradient(160deg, #eeeff2 0%, #cfd1d7 55%, #b9bcc4 100%);
+  }
+
+  /* the liquid glass surface */
+  .tile, section, select, button, details.more > summary {
+    background:var(--tint); border:none;
+    backdrop-filter:var(--lg);
+    box-shadow:var(--rim), var(--drop);
+    transition:background .2s, transform .2s;
   }
 
   header { display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; }
-  h1 { font-size:16px; font-weight:600; letter-spacing:-.01em; margin:0; }
-  h2 { font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin:0 0 8px; }
+  h1 { font-size:16px; font-weight:650; letter-spacing:-.01em; margin:0; }
+  h2 { font-size:11px; font-weight:650; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin:0 0 8px; }
 
   select {
-    appearance:none; -webkit-appearance:none; cursor:pointer;
-    background:var(--glass-strong); color:var(--text); border:1px solid var(--edge); border-radius:999px;
-    padding:5px 12px; font:500 12px -apple-system, BlinkMacSystemFont, sans-serif;
-    box-shadow:var(--shadow), var(--highlight); -webkit-backdrop-filter:blur(20px); backdrop-filter:blur(20px);
+    appearance:none; -webkit-appearance:none; cursor:pointer; border-radius:999px;
+    padding:6px 14px; color:var(--text); font:600 12px -apple-system, BlinkMacSystemFont, sans-serif;
   }
-  select:focus { outline:none; box-shadow:0 0 0 3px rgba(0,0,0,.08), var(--highlight); }
+  select:hover { background:var(--tint-hover); }
+  select:focus { outline:none; }
 
   .tiles { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-bottom:12px; }
-  .tile, section, details:not(.more) {
-    background:var(--glass); border:1px solid var(--edge); box-shadow:var(--shadow), var(--highlight);
-    -webkit-backdrop-filter:blur(22px) saturate(180%); backdrop-filter:blur(22px) saturate(180%);
-  }
-  .tile { border-radius:16px; padding:10px 4px; text-align:center; }
-  .tile b { display:block; font-size:19px; font-weight:600; letter-spacing:-.02em; }
+  .tile { border-radius:18px; padding:11px 4px; text-align:center; }
+  .tile b { display:block; font-size:19px; font-weight:650; letter-spacing:-.02em; }
   .tile span { font-size:10px; color:var(--muted); }
 
-  section { border-radius:18px; padding:12px; margin-bottom:12px; }
+  section { border-radius:22px; padding:13px; margin-bottom:12px; }
 
   .row { display:flex; align-items:center; gap:8px; margin:6px 0; }
   .label { width:140px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  .bar { flex:1; height:7px; background:var(--hairline); border-radius:999px; overflow:hidden; box-shadow:inset 0 1px 1px rgba(0,0,0,.05); }
-  .bar i { display:block; height:100%; border-radius:999px; background:linear-gradient(90deg,#aeaeb2,#48484a); }
+  .bar { flex:1; height:7px; border-radius:999px; overflow:hidden;
+         background:rgba(255,255,255,.35); box-shadow:inset 0 1px 2px rgba(0,0,0,.12); }
+  .bar i { display:block; height:100%; border-radius:999px; background:linear-gradient(90deg,#8e8e93,#1d1d1f); }
   .val { width:60px; text-align:right; color:var(--muted); font-variant-numeric:tabular-nums; }
   .bad { color:var(--bad); }
   .note { font-size:11px; color:var(--muted); margin-top:6px; }
   .empty { color:var(--muted); text-align:center; padding:30px 0; }
 
   svg { display:block; width:100%; }
-  svg polyline { stroke:#3a3a3c; stroke-width:2.2; stroke-linecap:round; }
+  svg polyline { stroke:#1d1d1f; stroke-width:2.2; stroke-linecap:round; }
 
   /* Detailed stats toggle */
   details.more { margin:0 0 12px; }
   details.more > summary {
     list-style:none; cursor:pointer; user-select:none; width:fit-content; margin:0 auto 12px;
-    display:flex; align-items:center; gap:8px; padding:6px 14px; border-radius:999px;
-    font-size:12px; font-weight:500; color:var(--muted);
-    background:var(--glass); border:1px solid var(--edge); box-shadow:var(--shadow), var(--highlight);
-    -webkit-backdrop-filter:blur(20px); backdrop-filter:blur(20px); transition:color .15s, background .15s;
+    display:flex; align-items:center; gap:8px; padding:7px 16px; border-radius:999px;
+    font-size:12px; font-weight:600; color:var(--muted);
   }
-  details.more > summary:hover { color:var(--text); background:var(--glass-strong); }
   details.more > summary::-webkit-details-marker { display:none; }
+  details.more > summary:hover { background:var(--tint-hover); color:var(--text); }
   details.more > summary::after {
     content:""; width:6px; height:6px; margin-top:-3px;
     border-right:1.5px solid currentColor; border-bottom:1.5px solid currentColor;
@@ -83,15 +90,24 @@
   details.more[open] > summary::after { margin-top:3px; transform:rotate(225deg); }
 
   button {
-    width:100%; cursor:pointer; padding:8px; border-radius:999px; font:500 12px -apple-system, BlinkMacSystemFont, sans-serif;
-    color:var(--muted); background:var(--glass); border:1px solid var(--edge); box-shadow:var(--shadow), var(--highlight);
-    -webkit-backdrop-filter:blur(20px); backdrop-filter:blur(20px); transition:color .15s, background .15s;
+    width:100%; cursor:pointer; padding:9px; border-radius:999px; color:var(--muted);
+    font:600 12px -apple-system, BlinkMacSystemFont, sans-serif;
   }
-  button:hover { color:var(--text); background:var(--glass-strong); }
-  button.armed { color:var(--bad); border-color:rgba(255,59,48,.35); }
+  button:hover { background:var(--tint-hover); color:var(--text); }
+  button:active, details.more > summary:active { transform:scale(.98); }
+  button.armed { color:var(--bad); }
 </style>
 </head>
 <body>
+  <!-- refraction filter used by backdrop-filter: url(#lg) -->
+  <svg id="fx" aria-hidden="true">
+    <filter id="lg" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.008 0.012" numOctaves="2" seed="7" result="noise"/>
+      <feGaussianBlur in="noise" stdDeviation="2" result="soft"/>
+      <feDisplacementMap in="SourceGraphic" in2="soft" scale="38" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </svg>
+
   <header><h1>Zetamac Tracker</h1><select id="mode"></select></header>
   <div id="app"></div>
   <button id="reset">Reset all data</button>
