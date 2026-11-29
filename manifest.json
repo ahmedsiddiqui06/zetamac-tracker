@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Zetamac Tracker",
-  "version": "0.2.0",
+  "version": "1.0.0",
   "description": "Tracks Zetamac high scores, attempts, per-question time, and your weakest arithmetic skills.",
   "permissions": ["storage"],
   "host_permissions": ["https://lycjzqqhgwqkdthxpsrq.supabase.co/*"],
@@ -16,5 +16,6 @@
   "web_accessible_resources": [
     { "resources": ["panel.css"], "matches": ["https://arithmetic.zetamac.com/*"] }
   ],
-  "action": { "default_title": "Zetamac Tracker" }
+  "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "action": { "default_title": "Zetamac Tracker", "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png" } }
 }
