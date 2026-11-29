@@ -1,18 +1,19 @@
 {
   "manifest_version": 3,
   "name": "Zetamac Tracker",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Tracks Zetamac high scores, attempts, per-question time, and your weakest arithmetic skills.",
   "permissions": ["storage"],
+  "background": { "service_worker": "background.js" },
   "content_scripts": [
     {
-      "matches": ["https://arithmetic.zetamac.com/game*"],
-      "js": ["content.js"],
+      "matches": ["https://arithmetic.zetamac.com/*"],
+      "js": ["panel.js", "content.js"],
       "run_at": "document_idle"
     }
   ],
-  "action": {
-    "default_popup": "popup.html",
-    "default_title": "Zetamac Tracker"
-  }
+  "web_accessible_resources": [
+    { "resources": ["panel.css"], "matches": ["https://arithmetic.zetamac.com/*"] }
+  ],
+  "action": { "default_title": "Zetamac Tracker" }
 }

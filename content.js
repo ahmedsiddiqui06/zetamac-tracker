@@ -77,7 +77,7 @@
     };
     chrome.storage.local.get({ games: [] }, ({ games }) => {
       games.push(game);
-      chrome.storage.local.set({ games }, () => console.log(TAG, 'saved game', game));
+      chrome.storage.local.set({ games }, () => { console.log(TAG, "saved game", game); globalThis.ZTPanel?.open(); });
     });
   }
 
@@ -101,5 +101,5 @@
     }
   }
 
-  const timer = setInterval(tick, 200);
+  const timer = location.pathname.startsWith('/game') ? setInterval(tick, 200) : null;
 })();
