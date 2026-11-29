@@ -4,44 +4,91 @@
 <meta charset="utf-8">
 <title>Zetamac Tracker</title>
 <style>
-  :root { --bg:#111318; --card:#1b1e25; --text:#e8eaed; --muted:#9aa0a6; --accent:#4f8cff; --bad:#ff6b6b; }
-  * { box-sizing: border-box; }
-  body { margin:0; width:360px; padding:14px; background:var(--bg); color:var(--text);
-         font:13px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
-  header { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
-  h1 { font-size:15px; margin:0; }
-  h2 { font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin:0 0 8px; }
-  select { background:var(--card); color:var(--text); border:1px solid #333; border-radius:6px; padding:3px 6px; font-size:12px; }
-  .tiles { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-bottom:10px; }
-  .tile { background:var(--card); border-radius:8px; padding:8px 4px; text-align:center; }
-  .tile b { display:block; font-size:18px; }
+  :root {
+    --text:#1d1d1f; --muted:#6e6e73; --bad:#ff3b30;
+    --glass:rgba(255,255,255,.55); --glass-strong:rgba(255,255,255,.72);
+    --edge:rgba(255,255,255,.85); --hairline:rgba(0,0,0,.06);
+    --shadow:0 8px 24px rgba(0,0,0,.06), 0 1px 2px rgba(0,0,0,.04);
+    --highlight:inset 0 1px 0 rgba(255,255,255,.95), inset 0 -1px 0 rgba(0,0,0,.03);
+  }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; width:360px; padding:16px; color:var(--text); position:relative; overflow-x:hidden;
+    font:13px/1.4 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+    background:linear-gradient(160deg,#f7f7f9 0%,#ececf0 55%,#e2e3e8 100%);
+    -webkit-font-smoothing:antialiased;
+  }
+  /* soft blobs behind the glass so the blur has something to refract */
+  body::before, body::after { content:""; position:fixed; z-index:-1; border-radius:50%; filter:blur(40px); }
+  body::before { width:260px; height:260px; top:-80px; right:-90px; background:radial-gradient(circle,#ffffff 0%,rgba(255,255,255,0) 70%); }
+  body::after  { width:300px; height:300px; bottom:-120px; left:-110px; background:radial-gradient(circle,rgba(170,178,195,.55) 0%,rgba(170,178,195,0) 70%); }
+
+  .glass {
+    background:var(--glass);
+    -webkit-backdrop-filter:blur(22px) saturate(180%); backdrop-filter:blur(22px) saturate(180%);
+    border:1px solid var(--edge); box-shadow:var(--shadow), var(--highlight);
+  }
+
+  header { display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; }
+  h1 { font-size:16px; font-weight:600; letter-spacing:-.01em; margin:0; }
+  h2 { font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin:0 0 8px; }
+
+  select {
+    appearance:none; -webkit-appearance:none; cursor:pointer;
+    background:var(--glass-strong); color:var(--text); border:1px solid var(--edge); border-radius:999px;
+    padding:5px 12px; font:500 12px -apple-system, BlinkMacSystemFont, sans-serif;
+    box-shadow:var(--shadow), var(--highlight); -webkit-backdrop-filter:blur(20px); backdrop-filter:blur(20px);
+  }
+  select:focus { outline:none; box-shadow:0 0 0 3px rgba(0,0,0,.08), var(--highlight); }
+
+  .tiles { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-bottom:12px; }
+  .tile, section, details:not(.more) {
+    background:var(--glass); border:1px solid var(--edge); box-shadow:var(--shadow), var(--highlight);
+    -webkit-backdrop-filter:blur(22px) saturate(180%); backdrop-filter:blur(22px) saturate(180%);
+  }
+  .tile { border-radius:16px; padding:10px 4px; text-align:center; }
+  .tile b { display:block; font-size:19px; font-weight:600; letter-spacing:-.02em; }
   .tile span { font-size:10px; color:var(--muted); }
-  section { background:var(--card); border-radius:8px; padding:10px; margin-bottom:10px; }
-  .row { display:flex; align-items:center; gap:8px; margin:5px 0; }
+
+  section { border-radius:18px; padding:12px; margin-bottom:12px; }
+
+  .row { display:flex; align-items:center; gap:8px; margin:6px 0; }
   .label { width:140px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  .bar { flex:1; height:8px; background:#2a2e37; border-radius:4px; overflow:hidden; }
-  .bar i { display:block; height:100%; background:var(--accent); }
+  .bar { flex:1; height:7px; background:var(--hairline); border-radius:999px; overflow:hidden; box-shadow:inset 0 1px 1px rgba(0,0,0,.05); }
+  .bar i { display:block; height:100%; border-radius:999px; background:linear-gradient(90deg,#aeaeb2,#48484a); }
   .val { width:60px; text-align:right; color:var(--muted); font-variant-numeric:tabular-nums; }
   .bad { color:var(--bad); }
   .note { font-size:11px; color:var(--muted); margin-top:6px; }
   .empty { color:var(--muted); text-align:center; padding:30px 0; }
-  button { width:100%; background:transparent; color:var(--muted); border:1px solid #333; border-radius:6px; padding:6px; cursor:pointer; }
-  button.armed { color:var(--bad); border-color:var(--bad); }
+
   svg { display:block; width:100%; }
-  details { background:var(--card); border-radius:8px; margin-bottom:10px; }
-  details > summary { list-style:none; cursor:pointer; display:flex; align-items:center; padding:10px; user-select:none; }
-  details > summary::-webkit-details-marker { display:none; }
-  details > summary h2 { margin:0; }
-  details > summary .hint { margin-left:auto; color:var(--muted); font-size:11px; }
-  details > summary::after { content:""; margin-left:10px; width:6px; height:6px; border-right:2px solid var(--muted); border-bottom:2px solid var(--muted); transform:rotate(-45deg); transition:transform .15s; }
-  details[open] > summary::after { transform:rotate(45deg); }
-  details > .body { padding:0 10px 10px; }
-  details.more { background:none; margin:0 0 10px; }
-  details.more > summary { justify-content:center; gap:8px; color:var(--muted); font-size:12px; padding:6px; }
-  details.more > summary:hover { color:var(--text); }
-  details.more > summary::after { margin-left:0; margin-top:-3px; transform:rotate(45deg); }
+  svg polyline { stroke:#3a3a3c; stroke-width:2.2; stroke-linecap:round; }
+
+  /* Detailed stats toggle */
+  details.more { margin:0 0 12px; }
+  details.more > summary {
+    list-style:none; cursor:pointer; user-select:none; width:fit-content; margin:0 auto 12px;
+    display:flex; align-items:center; gap:8px; padding:6px 14px; border-radius:999px;
+    font-size:12px; font-weight:500; color:var(--muted);
+    background:var(--glass); border:1px solid var(--edge); box-shadow:var(--shadow), var(--highlight);
+    -webkit-backdrop-filter:blur(20px); backdrop-filter:blur(20px); transition:color .15s, background .15s;
+  }
+  details.more > summary:hover { color:var(--text); background:var(--glass-strong); }
+  details.more > summary::-webkit-details-marker { display:none; }
+  details.more > summary::after {
+    content:""; width:6px; height:6px; margin-top:-3px;
+    border-right:1.5px solid currentColor; border-bottom:1.5px solid currentColor;
+    transform:rotate(45deg); transition:transform .2s, margin .2s;
+  }
   details.more[open] > summary::after { margin-top:3px; transform:rotate(225deg); }
-  details.more > .body { padding:0; }
+
+  button {
+    width:100%; cursor:pointer; padding:8px; border-radius:999px; font:500 12px -apple-system, BlinkMacSystemFont, sans-serif;
+    color:var(--muted); background:var(--glass); border:1px solid var(--edge); box-shadow:var(--shadow), var(--highlight);
+    -webkit-backdrop-filter:blur(20px); backdrop-filter:blur(20px); transition:color .15s, background .15s;
+  }
+  button:hover { color:var(--text); background:var(--glass-strong); }
+  button.armed { color:var(--bad); border-color:rgba(255,59,48,.35); }
 </style>
 </head>
 <body>
