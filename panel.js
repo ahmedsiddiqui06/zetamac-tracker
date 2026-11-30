@@ -117,7 +117,7 @@
   function modeLabel(key) {
     const g = allGames.find((x) => x.settingsKey === key);
     const d = g && g.duration ? ` ${Math.ceil(g.duration / 10) * 10}s` : '';
-    return key === DEFAULT_KEY ? `Default${d}` : `Custom ${key.slice(0, 6)}${d}`;
+    return key === DEFAULT_KEY ? (d.trim() || `Default`) : `Custom ${key.slice(0, 6)}${d}`;
   }
 
   function buildModes() {
@@ -125,7 +125,7 @@
     for (const g of allGames) counts.set(g.settingsKey, (counts.get(g.settingsKey) || 0) + 1);
     const prev = modeEl.value;
     modeEl.replaceChildren(...[...counts].sort((a, b) => b[1] - a[1])
-      .map(([k, n]) => h('option', { value: k, textContent: `${modeLabel(k)} (${n})` })));
+      .map(([k, n]) => h('option', { value: k, textContent: `${modeLabel(k)}` })));
     if (prev && counts.has(prev)) modeEl.value = prev;
     modeEl.hidden = counts.size === 0;
   }
@@ -214,5 +214,5 @@
     if (msg && msg.type === 'zt-toggle') { toggle(); sendResponse({ ok: true }); }
   });
 
-  globalThis.ZTPanel = { open, close, toggle };
+  globalThis.ZTPanel = { open, close, toggle, get host() { return host; } };
 })();

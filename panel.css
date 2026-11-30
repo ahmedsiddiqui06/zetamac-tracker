@@ -119,3 +119,31 @@ button.trophy.active { color: #1d1d1f; background: #fff; }
 .lb-pos.p3 { background: linear-gradient(180deg,#f3c9a0,#d9925a); color: #5a3210; }
 .lb-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .lb-score { font-variant-numeric: tabular-nums; font-weight: 650; }
+
+/* rename */
+button.pencil { width: 28px; height: 28px; padding: 0; display: grid; place-items: center; color: #6e6e73; }
+button.pencil.active { color: #1d1d1f; background: #fff; }
+.rename { display: none; }
+.panel.show-rename .rename { display: block; }
+.rename-row { display: flex; gap: 8px; }
+.rename input { flex: 1; min-width: 0; padding: 8px 12px; border-radius: 12px; border: 1px solid rgba(0,0,0,.1);
+  background: rgba(255,255,255,.85); color: #1d1d1f; font: 500 13px -apple-system, BlinkMacSystemFont, sans-serif; outline: none; }
+.rename input:focus { border-color: rgba(0,0,0,.25); box-shadow: 0 0 0 3px rgba(0,0,0,.06); }
+.rename button.save { padding: 0 16px; }
+.rename-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; }
+.rename-foot .note { margin-top: 0; }
+.rename button.cancel { padding: 4px 10px; font-size: 11px; color: #6e6e73; background: none; box-shadow: none; }
+.note.bad { color: #ff3b30; }
+
+/* compact header: small clock chip */
+h1 { font-size: 15px; white-space: nowrap; }
+.actions { gap: 6px; }
+header select {
+  padding: 4px 10px 4px 24px; font-size: 11px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236e6e73' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E") no-repeat 8px center / 11px,
+              linear-gradient(180deg, rgba(255,255,255,.7) 0%, rgba(255,255,255,.3) 55%, rgba(255,255,255,.42) 100%);
+}
+header select:hover {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231d1d1f' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E") no-repeat 8px center / 11px,
+              rgba(255,255,255,.85);
+}

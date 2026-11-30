@@ -1,6 +1,6 @@
 (() => {
   const M = 8; // min gap from window edges
-  const getPanel = () => document.getElementById('zt-host')?.shadowRoot?.querySelector('.panel');
+  const getPanel = () => globalThis.ZTPanel?.host?.shadowRoot?.querySelector('.panel');
 
   function place(panel, x, y) {
     const w = panel.offsetWidth || 360;
@@ -28,7 +28,7 @@
   let drag = null;
   document.addEventListener('pointerdown', (e) => {
     const path = e.composedPath();
-    if (!path.some((n) => n.id === 'zt-host')) return;
+    if (!path.some((n) => n === globalThis.ZTPanel?.host)) return;
     const onHeader = path.some((n) => n.tagName === 'HEADER');
     const onPadding = path[0]?.classList?.contains('panel');   // the grab bar area
     const onControl = path.some((n) => n.tagName === 'SELECT' || n.tagName === 'BUTTON');

@@ -15,7 +15,7 @@
 
   // add the trophy button + an empty board view once the panel exists
   function setup() {
-    root = document.getElementById('zt-host')?.shadowRoot;
+    root = globalThis.ZTPanel?.host?.shadowRoot;
     if (!root || root.querySelector('.trophy')) return;
     panel = root.querySelector('.panel');
     const actions = root.querySelector('.actions');
@@ -83,6 +83,6 @@
 
   // refresh the board after a game is submitted
   chrome.storage.onChanged.addListener((changes) => {
-    if (changes.lastSubmit && showing()) fetchBoard();
+    if ((changes.lastSubmit || changes.profile) && showing()) fetchBoard();
   });
 })();
